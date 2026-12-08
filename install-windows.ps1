@@ -86,9 +86,8 @@ Log "Dependencies installed"
 # ------------------------------------------------------------------
 # Step 3: Register autostart (HKCU\Run, per-user, no admin needed)
 # ------------------------------------------------------------------
-# Derive all paths at install time - never hard-code an absolute path that
-# breaks when the repository is moved (CLAUDE.md "repoint ExecStart" lesson,
-# RESEARCH Anti-Pattern).
+# Derive the launch paths at install time so reinstalling from a moved
+# checkout registers the new location.
 $TrayScript = Join-Path $RepoRoot "daemon\tray_windows.py"
 
 Log "Registering autostart (HKCU\Software\Microsoft\Windows\CurrentVersion\Run) ..."

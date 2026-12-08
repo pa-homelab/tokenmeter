@@ -46,8 +46,8 @@ def _command(tray_script: str | None = None) -> str:
     console window at logon and kills the tray when closed (field bug, SC#1).
     The base pythonw loads in-process and is genuinely windowless.
 
-    The path is never hard-coded (D-08, CLAUDE.md "repoint ExecStart" lesson);
-    both paths are quoted for space safety.  tray_windows.py adds the venv's
+    Derive both paths from the current installation and quote them for spaces.
+    tray_windows.py adds the venv's
     site-packages to sys.path itself, so the venv's deps still resolve under the
     base interpreter.
 
