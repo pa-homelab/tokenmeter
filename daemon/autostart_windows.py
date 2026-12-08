@@ -47,9 +47,8 @@ def _command(tray_script: str | None = None) -> str:
     The base pythonw loads in-process and is genuinely windowless.
 
     Derive both paths from the current installation and quote them for spaces.
-    tray_windows.py adds the venv's
-    site-packages to sys.path itself, so the venv's deps still resolve under the
-    base interpreter.
+    tray_windows.py adds the venv's site-packages to sys.path itself, so the
+    venv's deps still resolve under the base interpreter.
 
     Args:
         tray_script: absolute path to the tray entry script.  Defaults to this
